@@ -318,7 +318,7 @@ function App() {
           </div>
         </header>
 
-        <section className="grid flex-1 grid-cols-1 gap-4 xl:grid-cols-[390px_minmax(0,1fr)_410px]">
+        <section className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-[330px_minmax(360px,1fr)_340px]">
           <aside className="rounded-lg border border-white/10 bg-[#101317]/88 p-4 shadow-2xl shadow-black/40 backdrop-blur-xl">
             <div className="mb-5 overflow-hidden rounded-lg border border-white/10 bg-black/30">
               <img
@@ -371,7 +371,7 @@ function App() {
           </aside>
 
           <section className="min-w-0 rounded-lg border border-white/10 bg-[#0E1115]/88 p-4 shadow-2xl shadow-black/40 backdrop-blur-xl lg:p-5">
-            <div className="mb-5 grid grid-cols-1 gap-3 lg:grid-cols-3">
+            <div className="mb-5 grid grid-cols-1 gap-3 xl:grid-cols-3">
               <MetricCard icon={<Radar />} label="Recommendation confidence" value={`${recommendations[0].score}%`} detail="fit against role, substrate, load, environment, and output needs" />
               <MetricCard icon={<PanelRightOpen />} label="Lead qualification" value={`${leadScore}%`} detail="quote readiness and urgency translated into CRM context" />
               <MetricCard icon={<Zap />} label="Sales cycle effect" value="1 brief" detail="product fit, open risks, documents, and next action in one handoff" />
@@ -387,7 +387,7 @@ function App() {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
               {recommendations.slice(0, 4).map((product, index) => (
                 <button
                   key={product.id}
@@ -418,7 +418,7 @@ function App() {
               ))}
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_0.9fr]">
+            <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-[1fr_0.9fr]">
               <section className="rounded-lg border border-white/10 bg-black/25 p-4">
                 <div className="mb-4 flex items-center gap-2">
                   <Sparkles className="h-4 w-4 text-cyan-200" />
@@ -554,7 +554,7 @@ function QuestionGroup({
   return (
     <section className="mt-4">
       <QuestionHeader title={title} icon={icon} />
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-1">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
         {options.map((option) => {
           const active = option.value === value
           return (
