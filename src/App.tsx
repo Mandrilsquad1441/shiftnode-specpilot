@@ -263,6 +263,7 @@ const optionMap: Record<keyof Omit<Answers, 'docs'>, Option[]> = {
 function App() {
   const [answers, setAnswers] = useState<Answers>(initialAnswers)
   const [activeProductId, setActiveProductId] = useState('mx-500')
+  const [handoffStatus, setHandoffStatus] = useState('Ready to generate')
 
   const recommendations = useMemo(
     () => catalog.map((product) => scoreProduct(product, answers)).sort((a, b) => b.score - a.score),
@@ -288,13 +289,23 @@ function App() {
     urgency: labelFor(urgency, answers.urgency),
   }
 
+  const applyAnswers = (nextAnswers: Answers) => {
+    const topRecommendation = catalog
+      .map((product) => scoreProduct(product, nextAnswers))
+      .sort((a, b) => b.score - a.score)[0]
+
+    setAnswers(nextAnswers)
+    setActiveProductId(topRecommendation?.id ?? 'mx-500')
+    setHandoffStatus('Recommendation refreshed')
+  }
+
   const toggleDoc = (value: string) => {
-    setAnswers((current) => ({
-      ...current,
-      docs: current.docs.includes(value)
-        ? current.docs.filter((doc) => doc !== value)
-        : [...current.docs, value],
-    }))
+    applyAnswers({
+      ...answers,
+      docs: answers.docs.includes(value)
+        ? answers.docs.filter((doc) => doc !== value)
+        : [...answers.docs, value],
+    })
   }
 
   return (
@@ -335,12 +346,12 @@ function App() {
               </div>
             </div>
 
-            <QuestionGroup title="Buyer role" icon={<Building2 />} options={buyerRoles} value={answers.role} onChange={(value) => setAnswers({ ...answers, role: value })} />
-            <QuestionGroup title="Application" icon={<Target />} options={applications} value={answers.application} onChange={(value) => setAnswers({ ...answers, application: value })} />
-            <QuestionGroup title="Base material" icon={<Layers3 />} options={materials} value={answers.material} onChange={(value) => setAnswers({ ...answers, material: value })} />
-            <QuestionGroup title="Environment" icon={<ShieldCheck />} options={environments} value={answers.environment} onChange={(value) => setAnswers({ ...answers, environment: value })} />
-            <QuestionGroup title="Load assumption" icon={<Gauge />} options={loads} value={answers.load} onChange={(value) => setAnswers({ ...answers, load: value })} />
-            <QuestionGroup title="Urgency" icon={<Clock3 />} options={urgency} value={answers.urgency} onChange={(value) => setAnswers({ ...answers, urgency: value })} />
+            <QuestionGroup title="Buyer role" icon={<Building2 />} options={buyerRoles} value={answers.role} onChange={(value) => applyAnswers({ ...answers, role: value })} />
+            <QuestionGroup title="Application" icon={<Target />} options={applications} value={answers.application} onChange={(value) => applyAnswers({ ...answers, application: value })} />
+            <QuestionGroup title="Base material" icon={<Layers3 />} options={materials} value={answers.material} onChange={(value) => applyAnswers({ ...answers, material: value })} />
+            <QuestionGroup title="Environment" icon={<ShieldCheck />} options={environments} value={answers.environment} onChange={(value) => applyAnswers({ ...answers, environment: value })} />
+            <QuestionGroup title="Load assumption" icon={<Gauge />} options={loads} value={answers.load} onChange={(value) => applyAnswers({ ...answers, load: value })} />
+            <QuestionGroup title="Urgency" icon={<Clock3 />} options={urgency} value={answers.urgency} onChange={(value) => applyAnswers({ ...answers, urgency: value })} />
 
             <section className="mt-4">
               <QuestionHeader title="Required output" icon={<FileText className="h-4 w-4" />} />
@@ -382,7 +393,11 @@ function App() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-200/80">Live recommendation engine</p>
                 <h2 className="mt-1 text-2xl font-semibold text-white">Ranked product and spec path</h2>
               </div>
-              <button className="inline-flex items-center gap-2 rounded-md border border-cyan-300/30 bg-cyan-300/10 px-3 py-2 text-sm font-semibold text-cyan-100 hover:bg-cyan-300/18">
+              <button
+                type="button"
+                onClick={() => setHandoffStatus('Spec pack generated for sales review')}
+                className="inline-flex items-center gap-2 rounded-md border border-cyan-300/30 bg-cyan-300/10 px-3 py-2 text-sm font-semibold text-cyan-100 hover:bg-cyan-300/18"
+              >
                 Generate handoff <ArrowRight className="h-4 w-4" />
               </button>
             </div>
@@ -470,7 +485,14 @@ function App() {
                   <BriefLine label="Owner" value={answers.role === 'engineer' ? 'Sales engineer' : 'Inside sales'} compact />
                 </div>
               </div>
-              <button className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md bg-cyan-300 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-white">
+              <div className="mt-4 rounded-md border border-cyan-300/20 bg-black/20 px-3 py-2 text-xs font-semibold text-cyan-100">
+                {handoffStatus}
+              </div>
+              <button
+                type="button"
+                onClick={() => setHandoffStatus('Queued in CRM with owner, urgency, and next action')}
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md bg-cyan-300 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-white"
+              >
                 Send to CRM queue <Send className="h-4 w-4" />
               </button>
             </section>
