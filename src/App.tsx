@@ -329,8 +329,8 @@ function App() {
           </div>
         </header>
 
-        <section className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-[330px_minmax(360px,1fr)_340px]">
-          <aside className="rounded-lg border border-white/10 bg-[#101317]/88 p-4 shadow-2xl shadow-black/40 backdrop-blur-xl">
+        <section className="sp-rise grid flex-1 grid-cols-1 gap-4 lg:grid-cols-[330px_minmax(360px,1fr)_340px]">
+          <aside className="rounded-2xl border border-white/10 bg-[#101317]/85 p-4 shadow-2xl shadow-black/50 ring-1 ring-inset ring-white/[0.04] backdrop-blur-xl">
             <div className="mb-5 overflow-hidden rounded-lg border border-white/10 bg-black/30">
               <img
                 src="/mechanical-anchors.jpg"
@@ -381,7 +381,7 @@ function App() {
             </section>
           </aside>
 
-          <section className="min-w-0 rounded-lg border border-white/10 bg-[#0E1115]/88 p-4 shadow-2xl shadow-black/40 backdrop-blur-xl lg:p-5">
+          <section className="min-w-0 rounded-2xl border border-white/10 bg-[#0E1115]/85 p-4 shadow-2xl shadow-black/50 ring-1 ring-inset ring-white/[0.04] backdrop-blur-xl lg:p-5">
             <div className="mb-5 grid grid-cols-1 gap-3 xl:grid-cols-3">
               <MetricCard icon={<Radar />} label="Recommendation confidence" value={`${recommendations[0].score}%`} detail="fit against role, substrate, load, environment, and output needs" />
               <MetricCard icon={<PanelRightOpen />} label="Lead qualification" value={`${leadScore}%`} detail="quote readiness and urgency translated into CRM context" />
@@ -468,7 +468,7 @@ function App() {
             </div>
           </section>
 
-          <aside className="rounded-lg border border-white/10 bg-[#101317]/88 p-4 shadow-2xl shadow-black/40 backdrop-blur-xl">
+          <aside className="rounded-2xl border border-white/10 bg-[#101317]/85 p-4 shadow-2xl shadow-black/50 ring-1 ring-inset ring-white/[0.04] backdrop-blur-xl">
             <section className="rounded-lg border border-cyan-300/20 bg-cyan-300/[0.075] p-4">
               <div className="mb-3 flex items-center gap-2">
                 <ClipboardCheck className="h-4 w-4 text-cyan-200" />
@@ -602,12 +602,12 @@ function QuestionGroup({
 
 function MetricCard({ icon, label, value, detail }: { icon: React.ReactNode; label: string; value: string; detail: string }) {
   return (
-    <section className="rounded-lg border border-white/10 bg-black/25 p-4">
+    <section className="rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.055] to-white/[0.01] p-4 ring-1 ring-inset ring-white/[0.03]">
       <div className="mb-3 flex items-center justify-between gap-3">
         <span className="text-cyan-200 [&>svg]:h-4 [&>svg]:w-4">{icon}</span>
-        <span className="text-2xl font-semibold text-white">{value}</span>
+        <span className="ff-num text-[2rem] font-semibold text-white">{value}</span>
       </div>
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">{label}</p>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">{label}</p>
       <p className="mt-2 text-xs leading-relaxed text-slate-400">{detail}</p>
     </section>
   )
@@ -615,7 +615,7 @@ function MetricCard({ icon, label, value, detail }: { icon: React.ReactNode; lab
 
 function ScoreRing({ score }: { score: number }) {
   return (
-    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-300/10 text-sm font-bold text-cyan-100">
+    <div className="ff-num flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-300/10 text-base font-semibold text-cyan-100">
       {score}%
     </div>
   )
